@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comic Emporium - Premium Comic Store</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary: #e74c3c;
+            --secondary: #3498db;
+            --dark: #2c3e50;
+            --light: #ecf0f1;
+            --accent: #f39c12;
+            --success: #2ecc71;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: var(--light);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .comic-border {
+            position: relative;
+            padding: 20px;
+            border: 3px solid var(--primary);
+            border-radius: 8px;
+            background: rgba(44, 62, 80, 0.8);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+        
+        .comic-border::before {
+            content: "";
+            position: absolute;
+            top: -8px;
+            left: -8px;
+            right: -8px;
+            bottom: -8px;
+            border: 2px solid var(--accent);
+            border-radius: 12px;
+            z-index: -1;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+        
+        .logo i {
+            font-size: 3rem;
+            color: var(--accent);
+        }
+        
+        h1 {
+            font-size: 3.5rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 10px;
+            text-shadow: 3px 3px 0 var(--primary);
+            color: var(--accent);
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            color: var(--secondary);
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+        
+        .hero {
+            text-align: center;
+            margin: 30px auto 40px;
+            padding: 30px;
+            background: rgba(231, 76, 60, 0.15);
+            border-radius: 10px;
+            border: 2px dashed var(--primary);
+            max-width: 900px;
+        }
+        
+        .hero h2 {
+            font-size: 2.2rem;
+            margin-bottom: 15px;
+            color: var(--accent);
+        }
+        
+        .hero p {
+            font-size: 1.1rem;
+            line-height: 1.7;
+        }
+        
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+            margin: 30px auto;
+            max-width: 1200px;
+        }
+        
+        .product-card {
+            background: rgba(236, 240, 241, 0.95);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            color: var(--dark);
+        }
+        
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+        }
+        
+        .product-image {
+            width: 100%;
+            height: 320px;
+            object-fit: cover;
+            border-bottom: 3px solid var(--primary);
+        }
+        
+        .product-info {
+            padding: 20px;
+        }
+        
+        .product-title {
+            font-size: 1.3rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+        
+        .product-desc {
+            font-size: 0.95rem;
+            color: #555;
+            margin-bottom: 15px;
+            height: 60px;
+            overflow: hidden;
+        }
+        
+        .product-price {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+        
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        
+        .btn::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: 0.5s;
+        }
+        
+        .btn:hover::before {
+            left: 100%;
+        }
+        
+        .btn-buy {
+            background: var(--success);
+            color: white;
+        }
+        
+        .btn-buy:hover {
+            background: #27ae60;
+            transform: scale(1.03);
+        }
+        
+        .btn-cart {
+            background: var(--secondary);
+            color: white;
+        }
+        
+        .btn-cart:hover {
+            background: #2980b9;
+            transform: scale(1.03);
+        }
+        
+        .cart-counter {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: var(--accent);
+            color: var(--dark);
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 0.8rem;
+        }
+        
+        .cart-icon {
+            position: relative;
+            margin-left: 10px;
+        }
+        
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin: 50px auto 40px;
+            max-width: 1200px;
+        }
+        
+        .feature-card {
+            background: rgba(52, 152, 219, 0.15);
+            border: 2px solid var(--secondary);
+            border-radius: 10px;
+            padding: 25px;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+            background: rgba(52, 152, 219, 0.25);
+        }
+        
+        .feature-card i {
+            font-size: 2.5rem;
+            color: var(--accent);
+            margin-bottom: 15px;
+        }
+        
+        .feature-card h3 {
+            margin-bottom: 10px;
+            color: var(--accent);
+            font-size: 1.3rem;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            padding: 20px;
+            color: var(--secondary);
+            font-size: 0.95rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .cart-section {
+            text-align: center;
+            margin: 30px auto;
+            padding: 20px;
+            background: rgba(46, 204, 113, 0.1);
+            border-radius: 10px;
+            max-width: 600px;
+        }
+        
+        .cart-section h2 {
+            color: var(--success);
+            margin-bottom: 15px;
+            font-size: 1.8rem;
+        }
+        
+        .cart-total {
+            font-size: 1.3rem;
+            margin: 15px 0;
+            color: var(--accent);
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+            
+            .hero h2 {
+                font-size: 1.8rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .logo i {
+                font-size: 2rem;
+            }
+            
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero {
+                padding: 20px 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="comic-border">
+        <header>
+            <div class="logo">
+                <i class="fas fa-book-open"></i>
+                <h1>Comic Emporium</h1>
+            </div>
+            <p class="subtitle">Your premier destination for collectible comics, graphic novels, and superhero merchandise. Authentic, rare, and newly released titles available now!</p>
+        </header>
+        
+        <div class="hero">
+            <h2>Special Launch Offer!</h2>
+            <p>Get 15% off your first order with code <strong>WELCOME15</strong>. Free shipping on orders over $50. Limited time only!</p>
+        </div>
+        
+        <div class="cart-section">
+            <h2><i class="fas fa-shopping-cart"></i> Your Cart</h2>
+            <div class="cart-total">Total: <span id="cartTotal">$0.00</span></div>
+            <div class="cart-icon">
+                <button id="checkoutBtn" class="btn btn-cart">Proceed to Checkout</button>
+            </div>
+        </div>
+        
+        <div class="products-grid" id="productsContainer">
+            <!-- Products will be dynamically inserted here -->
+        </div>
+        
+        <div class="features">
+            <div class="feature-card">
+                <i class="fas fa-shield-alt"></i>
+                <h3>Authentic Guaranteed</h3>
+                <p>Every comic is verified for authenticity and condition</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-truck"></i>
+                <h3>Fast Shipping</h3>
+                <p>Free shipping on orders over $50, worldwide delivery</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-redo"></i>
+                <h3>Easy Returns</h3>
+                <p>30-day satisfaction guarantee on all purchases</p>
+            </div>
+        </div>
+        
+        <footer>
+            <p>Comic Emporium &copy; 2025 | All comics are authentic collectibles | <a href="#" style="color: var(--accent);">Privacy Policy</a> | <a href="#" style="color: var(--accent);">Terms of Service</a></p>
+        </footer>
+    </div>
+
+    <script>
+        // Product data
+        const products = [
+            {
+                id: 1,
+                title: "Amazing Spider-Man #300",
+                image: "https://avatars.mds.yandex.net/i?id=28e191dd74d73ededf18a23984a39165b0b4fa58-16319996-images-thumbs&n=13",
+                price: 9.99,
+                desc: "First full appearance of Venom. Graded CGC 9.8. Mint condition."
+            },
+            {
+                id: 2,
+                title: "Batman #1 (1940 Reprint)",
+                image: "https://avatars.mds.yandex.net/i?id=9b82462d2c449c027093d2d0d35c813328530fac-16497261-images-thumbs&n=13",
+                price: 24.99,
+                desc: "Classic first issue featuring Batman and Robin. High-quality reprint."
+            },
+            {
+                id: 3,
+                title: "X-Men #1 (1963 Reprint)",
+                image: "https://avatars.mds.yandex.net/i?id=40d8e4c702137f99b6e1751445039f901e627298-5886231-images-thumbs&n=13",
+                price: 15.99,
+                desc: "The debut of the original X-Men team. Collector's reprint edition."
+            },
+            {
+                id: 4,
+                title: "Watchmen Complete Collection",
+                image: "https://avatars.mds.yandex.net/i?id=1999594da4d42af5b90a35199585140d_l-4599768-images-thumbs&n=13",
+                price: 10.99,
+                desc: "The complete graphic novel by Alan Moore and Dave Gibbons."
+            },
+            {
+                id: 5,
+                title: "Saga Vol. 1 Trade Paperback",
+                image: "https://avatars.mds.yandex.net/i?id=b55246f543b9992faea455353dc00520_l-9181395-images-thumbs&n=13",
+                price: 17.99,
+                desc: "The Eisner Award-winning series by Brian K. Vaughan and Fiona Staples."
+            },
+            {
+                id: 6,
+                title: "The Walking Dead #1",
+                image: "https://avatars.mds.yandex.net/i?id=5c763e404643aa05262f671a15079ed9_l-4033630-images-thumbs&n=13",
+                price: 20.99,
+                desc: "The rare first issue of the zombie apocalypse series. CGC 9.4."
+            }
+        ];
+        
+        // Cart state
+        let cart = [];
+        const cartTotalElement = document.getElementById('cartTotal');
+        const checkoutBtn = document.getElementById('checkoutBtn');
+        
+        // Render products
+        function renderProducts() {
+            const container = document.getElementById('productsContainer');
+            container.innerHTML = '';
+            
+            products.forEach(product => {
+                const productCard = document.createElement('div');
+                productCard.className = 'product-card';
+                productCard.innerHTML = `
+                    <img src="${product.image}" alt="${product.title}" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-title">${product.title}</h3>
+                        <p class="product-desc">${product.desc}</p>
+                        <div class="product-price">$${product.price.toFixed(2)}</div>
+                        <button class="btn btn-buy" data-id="${product.id}">
+                            <i class="fas fa-shopping-cart"></i> Add to Cart
+                        </button>
+                    </div>
+                `;
+                container.appendChild(productCard);
+            });
+            
+            // Add event listeners to buttons
+            document.querySelectorAll('.btn-buy').forEach(button => {
+                button.addEventListener('click', function() {
+                    const productId = parseInt(this.getAttribute('data-id'));
+                    addToCart(productId);
+                });
+            });
+        }
+        
+        // Add to cart function
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            if (product) {
+                cart.push(product);
+                updateCart();
+                showNotification(`Added ${product.title} to cart!`);
+            }
+        }
+        
+        // Update cart display
+        function updateCart() {
+            const total = cart.reduce((sum, item) => sum + item.price, 0);
+            cartTotalElement.textContent = `$${total.toFixed(2)}`;
+        }
+        
+        // Show notification
+        function showNotification(message) {
+            // Create notification element
+            const notification = document.createElement('div');
+            notification.textContent = message;
+            notification.style.position = 'fixed';
+            notification.style.bottom = '20px';
+            notification.style.right = '20px';
+            notification.style.backgroundColor = 'var(--success)';
+            notification.style.color = 'white';
+            notification.style.padding = '15px 25px';
+            notification.style.borderRadius = '8px';
+            notification.style.boxShadow = '0 4px 12px rgba(0,0,0,0.3)';
+            notification.style.zIndex = '1000';
+            notification.style.fontSize = '1.1rem';
+            notification.style.fontWeight = 'bold';
+            
+            document.body.appendChild(notification);
+            
+            // Remove after 3 seconds
+            setTimeout(() => {
+                notification.style.opacity = '0';
+                notification.style.transition = 'opacity 0.5s ease';
+                setTimeout(() => {
+                    document.body.removeChild(notification);
+                }, 500);
+            }, 3000);
+        }
+        
+        // Checkout function
+        checkoutBtn.addEventListener('click', function() {
+            if (cart.length === 0) {
+                showNotification('Your cart is empty!');
+                return;
+            }   
+            
+            const total = cart.reduce((sum, item) => sum + item.price, 0);
+            showNotification(`Checkout initiated! Total: $${total.toFixed(2)}`);
+            
+            // In a real app, this would redirect to checkout page
+            // For demo, we'll just reset the cart
+            setTimeout(() => {
+                cart = [];
+                updateCart();
+                showNotification('Thank you for your purchase!');
+            }, 2000);
+        });
+        
+        // Initialize the store
+        renderProducts();
+        updateCart();
+    </script>
+</body>
+</html>
